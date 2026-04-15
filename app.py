@@ -18,52 +18,55 @@ st.set_page_config(
 # ── Custom CSS ───────────────────────────────────────────────────────────
 st.markdown("""
 <style>
-    .main { background-color: #f8f9fa; }
+    /* Let Streamlit handle the background theme automatically */
     .title {
-        font-size: 2.2rem;
-        font-weight: 700;
+        font-size: 2.6rem;
+        font-weight: 800;
         text-align: center;
-        text-decoration: underline;
-        color: #1a1a2e;
-        margin-bottom: 0.2rem;
+        /* Modern gradient text that works on both light and dark modes */
+        background: -webkit-linear-gradient(45deg, #e056fd, #ff7979);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0rem;
+        padding-bottom: 0rem;
     }
     .subtitle {
         text-align: center;
-        color: #555;
-        font-size: 0.95rem;
-        margin-bottom: 1.5rem;
+        font-size: 1.05rem;
+        font-weight: 400;
+        opacity: 0.75; /* Adapts to theme text color gracefully */
+        margin-bottom: 2rem;
     }
     .result-box {
         border-radius: 12px;
-        padding: 1.2rem 2rem;
-        margin-top: 1.2rem;
+        padding: 1.5rem;
+        margin-top: 1rem;
+        margin-bottom: 1rem;
         text-align: center;
-        font-size: 1.6rem;
+        font-size: 1.8rem;
         font-weight: 800;
         letter-spacing: 1px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
     }
+    /* Use rgba backgrounds so they blend with dark/light themes */
     .malignant {
-        background-color: #fff0f0;
+        background-color: rgba(231, 76, 60, 0.1);
         border: 2px solid #e74c3c;
         color: #e74c3c;
     }
     .benign {
-        background-color: #f0fff4;
+        background-color: rgba(39, 174, 96, 0.1);
         border: 2px solid #27ae60;
         color: #27ae60;
     }
-    .disclaimer {
-        background: #fffbe6;
-        border-left: 4px solid #f1c40f;
-        padding: 0.7rem 1rem;
-        border-radius: 6px;
-        font-size: 0.82rem;
-        color: #7a6800;
-        margin-top: 1.5rem;
-    }
     div[data-testid="stImage"] img {
-        border-radius: 10px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        border-radius: 12px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        border: 1px solid rgba(255,255,255,0.05);
+    }
+    /* Subtle emphasis on metric values */
+    div[data-testid="stMetricValue"] {
+        font-weight: 700 !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -335,7 +338,7 @@ def predict(model, device, pil_img: Image.Image):
 MODEL_PATH = "drdanet7_200x_final.pth"
 
 st.markdown('<p class="title">🔬 Breast-cancer Detector</p>', unsafe_allow_html=True)
-st.markdown('<p class="subtitle">DRDANet · BreaKHis Dataset · 200× Magnification</p>',
+st.markdown('<p class="subtitle">DRDANet Architecture · BreaKHis Dataset · 200× Magnification</p>',
             unsafe_allow_html=True)
 
 # Sidebar – model info (Upload removed)
@@ -391,16 +394,7 @@ if uploaded_img:
             st.error(f"Model error: {e}")
 
 else:
-    st.markdown(
-        "<div style='text-align:center;color:#aaa;margin-top:2rem;font-size:1.1rem;'>"
-        "📂 Upload a histology slide image above to get started."
-        "</div>",
-        unsafe_allow_html=True,
-    )
+    st.info("\n Supported formats: PNG, JPG, JPEG, TIF, TIFF.")
 
-st.markdown("""
-<div class="disclaimer">
-⚕️ <strong>Disclaimer:</strong> This tool is for research and educational purposes only.
-It is <em>not</em> a substitute for professional medical diagnosis.
-</div>
-""", unsafe_allow_html=True)
+# st.markdown("---")
+# st.warning("**Note:** This tool is for research and educational purposes only. It is *not* a substitute for professional medical diagnosis.")
